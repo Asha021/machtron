@@ -1,0 +1,110 @@
+/* @tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+.sidebar-item {
+  @apply flex items-center text-[16px] gap-3 px-3 py-2 rounded-md cursor-pointer hover:bg-[#1f1f1f] hover:text-white transition;
+}
+
+@font-face {
+  font-family: 'Lexend-regular';
+  src: url('./assets/Lexend/static/Lexend-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Lexend-medium';
+  src: url('./assets/Lexend/static/Lexend-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Lexend-semibold';
+  src: url('./assets/Lexend/static/Lexend-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Lexend-bold';
+  src: url('./assets/Lexend/static/Lexend-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+body {
+  font-family: 'Lexend-regular', sans-serif;
+}
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+.sidebar-item {
+  @apply flex items-center text-[16px] gap-3 px-3 py-2 rounded-md cursor-pointer hover:bg-[#1f1f1f] hover:text-white transition;
+}
+
+@font-face {
+  font-family: 'Lexend-regular';
+  src: url('./assets/Lexend/static/Lexend-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Lexend-medium';
+  src: url('./assets/Lexend/static/Lexend-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Lexend-semibold';
+  src: url('./assets/Lexend/static/Lexend-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Lexend-bold';
+  src: url('./assets/Lexend/static/Lexend-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Poppins-regular';
+  src: url('./assets/Lexend/static/Poppins-Regular.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+.Lexend-bold{
+  font-family: 'Lexend-bold', sans-serif;
+}
+
+.Lexend-semibold{
+  font-family: 'Lexend-semibold', sans-serif;
+}
+.Lexend-medium{
+  font-family: 'Lexend-medium', sans-serif;
+} 
+.Lexend-regular{
+  font-family: 'Lexend-regular', sans-serif;
+}
+.Poppins-regular{
+  font-family: 'Lexend-regular', sans-serif;
+}
+body {
+  font-family: 'Lexend-regular', sans-serif;
+
+  max-width: 2000px;
+  margin: auto;
+}
+
+.border-gradient{
+  border-radius: 20px !important;
+}
