@@ -401,7 +401,7 @@ const Dashboard = () => {
         </div>
 
         {/* RIGHT: last 4 cards stacked, same size, space around */}
-    <div className="col-span-1 lg:col-span-4 flex justify-end lg:justify-end">
+    <div className="col-span-1 lg:col-span-4 flex justify-start lg:justify-end">
 
           <div className="relative bg-white/5 backdrop-blur-md border rounded-lg p-2 w-[150px] h-[70px] overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-white/10 opacity-30 pointer-events-none" />
