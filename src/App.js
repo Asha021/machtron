@@ -12,8 +12,8 @@ function App() {
       {/* LAYOUT ROUTE */}
       <Route path="/" element={<Home />}>
         {/* DEFAULT PAGE */}
-        <Route index element={<Dashboard />} />
-        <Route path="/machines" element={<Machines/>} />
+        <Route index element={<Machines />} />
+        <Route path="/dashboard/:id" element={<Dashboard/>} />
         <Route path="/no-machines" element={<NoMachines/>} />
       </Route>
     </Routes>
