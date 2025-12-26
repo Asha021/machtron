@@ -31,8 +31,15 @@ import {
   Cell,
   ResponsiveContainer,
 } from "recharts";
+import { FaBorderStyle } from "react-icons/fa";
+import { CiCalendar } from "react-icons/ci";
+import { FaClock } from "react-icons/fa";
+import { FaRegBell } from "react-icons/fa";
+import { RiArrowUpDownLine } from "react-icons/ri";
+import { FaPencilAlt } from "react-icons/fa";
 import { BarChart, Bar } from "recharts";
-
+import React, { useState } from "react";
+import DatePopup from "../components/DatePopup";
 // import { breakdownData, breakdownEvents } from './data/dashboardData';
 import { ChevronDown } from "lucide-react";
 
@@ -120,7 +127,6 @@ const pieData = breakdownData.labels.map((label, i) => ({
   color: breakdownData.datasets[0].backgroundColor[i],
 }));
 
-
 // const renderCustomLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, value }) => {
 //   const RADIAN = Math.PI / 180;
 //   const radius = innerRadius + (outerRadius - innerRadius) * 0.75;
@@ -142,9 +148,6 @@ const pieData = breakdownData.labels.map((label, i) => ({
 //   );
 // };
 
-
-
-
 export const breakdownEvents = [
   {
     "#": 1,
@@ -152,7 +155,11 @@ export const breakdownEvents = [
     ChangeOver: 47002,
     Breakdown: 47002,
     NoFeedHr: 63555,
-    NoRmHrs: 3151,
+    NoRmHrs1: 3151,
+    NoRmHrs2: 3151,
+    NoRmHrs3: 3151,
+    NoRmHrs4: 3151,
+    NoRmHrs5: 3151,
   },
   {
     "#": 2,
@@ -160,7 +167,11 @@ export const breakdownEvents = [
     ChangeOver: 27528,
     Breakdown: 27528,
     NoFeedHr: 41643,
-    NoRmHrs: 453,
+    NoRmHrs1: 3151,
+    NoRmHrs2: 3151,
+    NoRmHrs3: 3151,
+    NoRmHrs4: 3151,
+    NoRmHrs5: 3151,
   },
   {
     "#": 3,
@@ -168,7 +179,11 @@ export const breakdownEvents = [
     ChangeOver: 6057,
     Breakdown: 6057,
     NoFeedHr: 7744,
-    NoRmHrs: 22,
+    NoRmHrs1: 3151,
+    NoRmHrs2: 3151,
+    NoRmHrs3: 3151,
+    NoRmHrs4: 3151,
+    NoRmHrs5: 3151,
   },
   {
     "#": 4,
@@ -176,8 +191,13 @@ export const breakdownEvents = [
     ChangeOver: 5716,
     Breakdown: 5716,
     NoFeedHr: 7256,
-    NoRmHrs: 124,
+   NoRmHrs1: 3151,
+    NoRmHrs2: 3151,
+    NoRmHrs3: 3151,
+    NoRmHrs4: 3151,
+    NoRmHrs5: 3151,
   },
+  
 ];
 
 const powserReading = [
@@ -190,12 +210,12 @@ const powserReading = [
 
 const DashboardCard = ({ title, children }) => (
   <div className="flex flex-col h-full">
-    <h2 className="text-xl font-semibold mb-4 text-gray-200">
-      {title}
-    </h2>
-    <div className="bg-black/80 backdrop-blur-md 
+    <h2 className="text-xl font-semibold mb-4 text-gray-200">{title}</h2>
+    <div
+      className="bg-black/80 backdrop-blur-md 
                     p-5 rounded-2xl shadow-lg 
-                    text-white flex-1">
+                    text-white flex-1"
+    >
       {children}
     </div>
   </div>
@@ -203,24 +223,21 @@ const DashboardCard = ({ title, children }) => (
 
 const DashboardCard2 = ({ title, children }) => (
   <div className="flex flex-col h-full">
-    <h2 className="text-xl font-semibold mb-4 text-gray-200">
-      {title}
-    </h2>
-    <div className=" backdrop-blur-md 
+    <h2 className="text-xl font-semibold mb-4 text-gray-200">{title}</h2>
+    <div
+      className=" backdrop-blur-md 
                     rounded-2xl shadow-lg 
-                    text-white flex-1">
+                    text-white flex-1"
+    >
       {children}
     </div>
   </div>
 );
 
-
-
-
 const ProgressBar = ({ label, value, target, color, displayValue }) => (
   <div className="mb-4">
     <div className="flex justify-between items-center mb-1">
-      <span className="text-3xl font-bold">{value}%</span>
+      <span className="text-3xl font-semibold">{value}%</span>
       <span className="text-gray-400">{displayValue}</span>
     </div>
     <div className="w-full bg-gray-700 rounded-full h-2.5">
@@ -261,12 +278,9 @@ const DoughnutChart = ({ data, percentage, title }) => (
       </div>
     </div>
 
-    <p className="mt-1 text-[11px] text-gray-400 text-center">
-      {title}
-    </p>
+    <p className="mt-1 text-[11px] text-gray-400 text-center">{title}</p>
   </div>
 );
-
 
 const DoughnutChart2 = ({ data, percentage, title }) => (
   <div className="flex flex-col items-center w-full">
@@ -291,17 +305,13 @@ const DoughnutChart2 = ({ data, percentage, title }) => (
 
       {/* Center Percentage */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <span className="text-xl sm:text-2xl font-bold text-white">
+        <span className="text-xl sm:text-2xl font-semibold text-white">
           {percentage}%
         </span>
       </div>
     </div>
 
-    {title && (
-      <p className="mt-2 text-gray-400 text-sm">
-        {title}
-      </p>
-    )}
+    {title && <p className="mt-2 text-gray-400 text-sm">{title}</p>}
   </div>
 );
 
@@ -311,12 +321,12 @@ const MiniCard = ({ title, value }) => (
     <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-white/10 opacity-30 pointer-events-none" />
 
     <div className="relative z-10">
-      <div className="flex justify-center tracking-wider text-[22px] Lexend-bold mb-2 py-2 px-2 border-b text-white">
+      <div className="flex justify-center tracking-wider md:text-[22px] text-lg Lexend-bold mb-2 py-2 px-2 border-b text-white">
         {title}
         <ChevronDown size={17} className="ml-4" />
       </div>
 
-      <div className="text-green text-[24px] tracking-wider Lexend-bold py-2 px-4 font-semibold text-lg text-center">
+      <div className="text-green md:text-[24px] tracking-wider Lexend-bold py-2 px-4 font-semibold text-lg text-center">
         {value} m/min
       </div>
     </div>
@@ -351,37 +361,55 @@ const renderCustomLabel = ({
   );
 };
 
-
 const CenterLabel = () => (
-  <text
-    x="50%"
-    y="50%"
-    textAnchor="middle"
-    dominantBaseline="middle"
-    fill="white"
-  >
-    <tspan x="50%" dy="-4" fontSize="14" fontWeight="600">
-      Total
-    </tspan>
-    <tspan x="50%" dy="18" fontSize="14" fontWeight="600">
-      Breakdown
-    </tspan>
-  </text>
-);
+  <g>
+    {/* Background */}
+    <rect
+      x="35%"
+      y="42%"
+      width="30%"
+      height="20%"
+      rx="8"
+      fill="white"
+    />
 
+    {/* Text */}
+    <text
+      x="50%"
+      y="50%"
+      textAnchor="middle"
+      dominantBaseline="middle"
+      fill="#000"
+    >
+      <tspan x="50%" dy="-4" fontSize="14" fontWeight="600">
+        Total
+      </tspan>
+      <tspan x="50%" dy="18" fontSize="14" fontWeight="600">
+        Breakdown
+      </tspan>
+    </text>
+  </g>
+);
 
 const Dashboard = () => {
 
+  const [popupOpen, setPopupOpen] = useState(false);
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
+  const [startDate1, setStartDate1] = useState("");
+  const [endDate1, setEndDate1] = useState("");
+
+const openPopup = () => setPopupOpen(true);
+const closePopup = () => setPopupOpen(false);
 
   return (
-    <div className=" space-y-6  min-h-screen px-0 lg:px-6 py-4">
+    // <div className=" space-y-6  min-h-screen px-0 lg:px-6 py-4">
+    <div className="space-y-6  min-h-screen px-2 py-2 sm:px-4 sm:py-12">
       {/* top cards */}
 
-    <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-4 w-full">
-
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-4 w-full">
         {/* LEFT: first 8 cards, 4 per row */}
-    <div className="col-span-1 lg:col-span-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
-
+        <div className="col-span-1 lg:col-span-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
           {topCards.slice(0, 8).map((item, i) => (
             <div
               key={i}
@@ -401,8 +429,7 @@ const Dashboard = () => {
         </div>
 
         {/* RIGHT: last 4 cards stacked, same size, space around */}
-    <div className="col-span-1 lg:col-span-4 flex justify-start lg:justify-end">
-
+        {/* <div className="col-span-1 lg:col-span-4 flex justify-start lg:justify-end">
           <div className="relative bg-white/5 backdrop-blur-md border rounded-lg p-2 w-[150px] h-[70px] overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-white/10 opacity-30 pointer-events-none" />
             <div className="relative z-10">
@@ -414,7 +441,31 @@ const Dashboard = () => {
               </div>
             </div>
           </div>
-        </div>
+        </div> */}
+        <div
+  onClick={openPopup}
+  className="col-span-1 lg:col-span-4 flex justify-start lg:justify-end cursor-pointer overflow-hidden"
+>
+  <div className="relative bg-white/5 backdrop-blur-md border rounded-lg p-2 w-[150px] h-[70px] hover:bg-white/10 transition">
+    <div className="tracking-wider text-[12px] text-white">
+      Time & Date
+    </div>
+    <div className="text-green  text-[12px] border-b border-white/20">
+      {startDate && endDate
+        ? `${startDate} - ${endDate}`
+        : "Select date"}
+    </div>
+  </div>
+</div>
+<DatePopup
+  Openho={popupOpen}
+  SelectstartDate={setStartDate}
+  SelectendDate={setEndDate}
+  closePopup={closePopup}
+  selectedStartDate={startDate}
+  selectedEndDate={endDate}
+  handleDone={closePopup}
+/>
       </div>
 
       {/* <div className="flex justify-start tracking-wider text-[24px] Lexend-bold mb-2 py-1 px-2text-white">
@@ -427,11 +478,11 @@ const Dashboard = () => {
       </div> */}
       {/* TOP STRIP */}
       <div className="">
-   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3  gap-4 lg:gap-6 w-full">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3  gap-4 lg:gap-6 w-full">
           {cards.map((item, i) => (
-          <MiniCard key={i} title={item.title} value={item.value} />
-        ))}
-      </div>
+            <MiniCard key={i} title={item.title} value={item.value} />
+          ))}
+        </div>
       </div>
 
       {/* CHART BOX */}
@@ -549,81 +600,69 @@ const Dashboard = () => {
       </div>
 
       <div className="py-6  px-0 lg:px-0">
-       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
           {/* Production Analysis Card */}
 
-        <DashboardCard2 title="Production Analysis">
+          <DashboardCard2 title="Production Analysis">
+            <div className="grid gap-4">
+              {/* TARGET BOX */}
+              <div
+                className="bg-black/80 border border-pink-500/30 
+                    rounded-xl p-4 flex flex-col justify-between"
+              >
+                <div className="flex justify-between items-center mb-6">
+                  <h3 className="text-pink-400 font-medium">Target</h3>
+                  <span className="text-white font-semibold">
+                    {productionData.targetValue}
+                  </span>
+                </div>
 
-  <div className="grid gap-4">
+                <ProgressBar value={productionData.target} color="#db2777" />
+              </div>
 
-    {/* TARGET BOX */}
-    <div className="bg-black/80 border border-pink-500/30 
-                    rounded-xl p-4 flex flex-col justify-between">
-      <div className="flex justify-between items-center mb-6">
-        <h3 className="text-pink-400 font-medium">Target</h3>
-        <span className="text-white font-semibold">
-          {productionData.targetValue}
-        </span>
-      </div>
+              {/* ACTUAL BOX */}
+              <div
+                className="bg-black/80 border border-emerald-500/30 
+                    rounded-xl p-4 flex flex-col justify-between"
+              >
+                <div className="flex justify-between items-center mb-6">
+                  <h3 className="text-emerald-400 font-medium">Actual</h3>
+                  <span className="text-white font-semibold">
+                    {productionData.actualValue}
+                  </span>
+                </div>
 
-      <ProgressBar
-        value={productionData.target}
-        color="#db2777"
-      />
-    </div>
-
-    {/* ACTUAL BOX */}
-    <div className="bg-black/80 border border-emerald-500/30 
-                    rounded-xl p-4 flex flex-col justify-between">
-      <div className="flex justify-between items-center mb-6">
-        <h3 className="text-emerald-400 font-medium">Actual</h3>
-        <span className="text-white font-semibold">
-          {productionData.actualValue}
-        </span>
-      </div>
-
-      <ProgressBar
-        value={productionData.actual}
-        color="#10b981"
-      />
-    </div>
-
-  </div>
-</DashboardCard2>
-
-
+                <ProgressBar value={productionData.actual} color="#10b981" />
+              </div>
+            </div>
+          </DashboardCard2>
 
           {/* OEE Efficiency Card */}
-         <DashboardCard title="OEE Efficiency">
-  <div className="flex flex-col h-full justify-between">
+          <DashboardCard title="OEE Efficiency">
+            <div className="flex flex-col h-full justify-between">
+              <h3 className="text-gray-400 text-center">OEE Check</h3>
 
-    <h3 className="text-gray-400 text-center">
-      OEE Check
-    </h3>
+              {/* Main chart */}
+              <div className="flex justify-center">
+                <DoughnutChart2
+                  data={oeeCheckData}
+                  percentage={oeeCheckData[0].value}
+                />
+              </div>
 
-    {/* Main chart */}
-    <div className="flex justify-center">
-      <DoughnutChart2
-        data={oeeCheckData}
-        percentage={oeeCheckData[0].value}
-      />
-    </div>
-
-    {/* Sub charts */}
-    <div className="grid grid-cols-3 justify-center gap-1">
-      {oeeData.map((item) => (
-        <DoughnutChart
-          key={item.name}
-          data={[item]}
-          percentage={item.value}
-          title={item.name}
-        />
-      ))}
-    </div>
-
-  </div>
-</DashboardCard>
-
+              {/* Sub charts */}
+              <div className="grid grid-cols-3 justify-center gap-1">
+                {oeeData.map((item) => (
+                  <DoughnutChart
+                    key={item.name}
+                    data={[item]}
+                    percentage={item.value}
+                    title={item.name}
+                  />
+                ))}
+              </div>
+            </div>
+          </DashboardCard>
         </div>
       </div>
 
@@ -631,7 +670,7 @@ const Dashboard = () => {
         <h2 className="text-xl font-semibold mb-4 text-gray-200">
           Breakdown Analysis
         </h2>
-      <div className="grid  grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-10 w-full">
+        <div className="grid  grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-10 w-full">
           {breakDownAna.map((item, i) => (
             <MiniCard key={i} title={item.title} value={item.value} />
           ))}
@@ -640,67 +679,90 @@ const Dashboard = () => {
 
       <div className="text-white bg-[#181818] rounded-xl">
         {/* Top Section: Chart and Legend */}
-       <div className="p-6">
-  <div className="flex flex-col md:flex-row items-center gap-10">
+        <div className="p-6">
+          <div className="flex flex-col md:flex-row items-center gap-10">
+            {/* CHART */}
+            <div className="w-[260px] h-[260px]">
+              <ResponsiveContainer width="100%" height="100%">
+                {/* <PieChart>
+                  <Pie
+                    data={pieData}
+                    dataKey="value"
+                    innerRadius={50}
+                    outerRadius={130}
+                    paddingAngle={2}
+                    label={renderCustomLabel}
+                    labelLine={false}
+                  >
+                    {pieData.map((entry, index) => (
+                      <Cell key={index} fill={entry.color} />
+                    ))}
+                  </Pie>
 
-    {/* CHART */}
-    <div className="w-[260px] h-[260px]">
-      <ResponsiveContainer width="100%" height="100%">
-        <PieChart>
-          <Pie
-            data={pieData}
-            dataKey="value"
-            innerRadius={50}
-            outerRadius={130}
-            paddingAngle={2}
-            label={renderCustomLabel}
-            labelLine={false}
-          >
-            {pieData.map((entry, index) => (
-              <Cell key={index} fill={entry.color} />
-            ))}
-          </Pie>
+                
+                  <CenterLabel />
+                </PieChart> */}
+                <PieChart>
+  {/* Center white background */}
+  <circle
+    cx="50%"
+    cy="50%"
+    r={50}   // SAME as innerRadius
+    fill="white"
+  />
 
-          {/* Center text */}
-          <CenterLabel />
-        </PieChart>
-      </ResponsiveContainer>
-    </div>
+  <Pie
+    data={pieData}
+    dataKey="value"
+    innerRadius={50}
+    outerRadius={130}
+    paddingAngle={2}
+    label={renderCustomLabel}
+    labelLine={false}
+  >
+    {pieData.map((entry, index) => (
+      <Cell key={index} fill={entry.color} />
+    ))}
+  </Pie>
 
-    {/* LEGEND */}
-    <ul className="space-y-4 text-sm">
-      {pieData.map((item, index) => (
-        <li key={index} className="flex items-center gap-3">
-          <span
-            className="w-3 h-3 rounded-full"
-            style={{ backgroundColor: item.color }}
-          />
-          <span className="text-gray-400">{item.name}</span>
-        </li>
-      ))}
-    </ul>
+  {/* Center text */}
+  <CenterLabel />
+</PieChart>
 
-  </div>
-</div>
+              </ResponsiveContainer>
+            </div>
 
+            {/* LEGEND */}
+            <ul className="space-y-4 text-sm">
+              {pieData.map((item, index) => (
+                <li key={index} className="flex items-center gap-3">
+                  <span
+                    className="w-3 h-3 rounded-full"
+                    style={{ backgroundColor: item.color }}
+                  />
+                  <span className="text-gray-400">{item.name}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
 
         {/* Bottom Section: Data Table */}
-        <div className=" p-6">
-          <h2 className="text-lg font-semibold pb-4 border-b">Breakdown Events</h2>
+        <div className="md:p-6 p-3">
+          <h2 className="text-lg font-semibold pb-4 border-b">
+            Breakdown Events
+          </h2>
 
-          <div className="overflow-x-auto">
+          <div className="md:overflow-x-hidden overflow-x-auto">
             <table className="w-full border-separate border-spacing-y-4 text-sm">
               {/* HEADER */}
               <thead>
-                <tr  className="" >
+                <tr className="">
                   {Object.keys(breakdownEvents[0]).map((key, idx) => (
-                    <th
-                      key={idx}
-                     className="px-2"
-                    >
-                     <div  className="px-4 py-3 rounded-md text-center border text-green font-medium">
-                       {key}
-                     </div>
+                    <th key={idx} className="px-2">
+                      <div className="px-2 py-2 border border-white/10 rounded-xl text-center text-green font-medium">
+                        {key}
+                      </div>
                     </th>
                   ))}
                 </tr>
@@ -714,7 +776,8 @@ const Dashboard = () => {
                       <td key={colIdx} className="px-2">
                         <div
                           className={`
-              px-4 py-3 rounded-md text-center border
+              px-2 py-2 text-center border border-white/10 
+                 rounded-xl
               ${rowIdx % 2 === 0 ? "bg-[#101010]" : "bg-[#181818]"}
            
             `}
@@ -732,38 +795,41 @@ const Dashboard = () => {
       </div>
 
       <div>
-        <h2 className="text-xl font-semibold mb-4 text-white">
-          Power Reading
-        </h2>
-      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 lg:gap-6 w-full">
-  {powserReading.map((item, i) => (
-    <div
-      key={i}
-      className="relative bg-white/5 backdrop-blur-md border border-white/10 
+        <h2 className="text-xl font-semibold mb-4 text-white">Power Reading</h2>
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 lg:gap-6 w-full">
+          {powserReading.map((item, i) => (
+            <div
+              key={i}
+              className="relative bg-white/5 backdrop-blur-md border border-white/10 
                  rounded-xl p-4 min-h-[120px] overflow-hidden"
-    >
-      {/* subtle diagonal gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br 
+            >
+              {/* subtle diagonal gradient */}
+              <div
+                className="absolute inset-0 bg-gradient-to-br 
                       from-white/20 via-transparent to-white/10 
-                      opacity-30 pointer-events-none" />
+                      opacity-30 pointer-events-none"
+              />
 
-      <div className="relative z-10 flex flex-col justify-between h-full">
-        {/* Title */}
-        <div className="text-center tracking-wider text-[16px] sm:text-[18px] 
-                        Lexend-semibold mb-2 pb-2 border-b border-white/10 text-white">
-          {item.title}
+              <div className="relative z-10 flex flex-col justify-between h-full">
+                {/* Title */}
+                <div
+                  className="text-center tracking-wider text-[16px] sm:text-[18px] 
+                        Lexend-semibold mb-2 pb-2 border-b border-white/10 text-white"
+                >
+                  {item.title}
+                </div>
+
+                {/* Value */}
+                <div
+                  className="text-green text-[18px] sm:text-[20px] lg:text-[22px] 
+                        tracking-wider Lexend-bold font-semibold text-center"
+                >
+                  {item.value} <span className="text-sm opacity-70">m/min</span>
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
-
-        {/* Value */}
-        <div className="text-green text-[18px] sm:text-[20px] lg:text-[22px] 
-                        tracking-wider Lexend-bold font-semibold text-center">
-          {item.value} <span className="text-sm opacity-70">m/min</span>
-        </div>
-      </div>
-    </div>
-  ))}
-</div>
-
       </div>
       {/* <div>
         <h2 className="text-xl font-semibold mb-4 text-gray-200">
@@ -778,7 +844,7 @@ const Dashboard = () => {
       <div className="bg-[#151515] rounded-xl p-6 text-white w-full">
         {/* Header */}
         <div className="flex justify-between items-center mb-4">
-          <h2 className="text-lg font-semibold">Voltage</h2>
+          <h2 className="text-lg tarcking-wider font-semibold">Voltage</h2>
 
           <select className="bg-[#1f1f1f] text-sm px-3 py-1 rounded-md border">
             <option>Voltage</option>
@@ -786,7 +852,7 @@ const Dashboard = () => {
         </div>
 
         {/* Chart */}
-        <div className="h-[260px] text-white">
+        {/* <div className="h-[260px] text-white overflow-x-auto">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={voltageData}>
               <XAxis
@@ -814,13 +880,53 @@ const Dashboard = () => {
                 radius={[6, 6, 0, 0]}
                 fill="#d89c3a"
                 barSize={26}
-               
               />
             </BarChart>
           </ResponsiveContainer>
-        </div>
-      </div>
+        </div> */}
 
+        {/* 1. Parent div ki width full karein aur overflow hatayein agar scroll nahi chahiye */}
+<div className="h-[260px] w-full text-white">
+  <ResponsiveContainer width="100%" height="100%">
+    <BarChart 
+      data={voltageData} 
+      margin={{ top: 0, right: 0, left: 0, bottom: 0 }} 
+    >
+      <XAxis
+        dataKey="name"
+        tick={{ fill: "white", fontSize: 10 }}
+        axisLine={false}
+        tickLine={false}
+      />
+           <YAxis
+                tick={{ fill: "white", fontSize: 12 }}
+                axisLine={false}
+                tickLine={false}
+              />
+      
+      <Tooltip
+        cursor={{ fill: "rgba(255,255,255,0.1)" }}
+        allowEscapeViewBox={{ x: false, y: true }}
+        contentStyle={{
+          background: "#000",
+          border: "none",
+          borderRadius: "6px",
+          color: "#fff",
+          fontSize: "12px",
+        }}
+      />
+      <Bar
+        dataKey="value"
+        radius={[0,0,0,0]}
+        fill="#d89c3a"
+        maxBarSize={26} 
+      />
+    </BarChart>
+  </ResponsiveContainer>
+</div>
+
+
+      </div>
     </div>
   );
 };

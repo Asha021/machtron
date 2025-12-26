@@ -1,0 +1,35 @@
+
+.quick-select-buttons{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px 30px 20px;
+    gap: 20px;
+}
+
+
+.quick-select-buttons .quick-select-button{
+    border-radius: 10px;
+    background-color: #989898;
+    /* font-weight: 500; */
+    font-size: 14px;
+    padding:5px 15px;
+
+}
+
+.quick-select-button.active {
+    background-color: #5BC47B;
+    color: white;
+  }
+
+
+  .overflow td{
+    /* background-color: red; */
+    text-align: center;
+  }
+
+
+
+  .all-total-p-o .box{
+    cursor: pointer;
+  }
